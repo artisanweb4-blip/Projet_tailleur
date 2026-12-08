@@ -75,6 +75,21 @@
             border: 1px solid #e2e8f0;
             border-radius: 1rem;
         }
+        .table-responsive { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        img { max-width: 100%; height: auto; }
+        @media (max-width: 991.98px) {
+            .sidebar { position: static; width: 100%; height: auto; }
+            .sidebar .nav { flex-direction: row !important; flex-wrap: nowrap; overflow-x: auto; padding-bottom: .5rem; }
+            .sidebar .nav-item { flex: 0 0 auto; }
+            .sidebar .nav-link { white-space: nowrap; }
+            .sidebar > .p-3 { padding: .75rem 1rem !important; }
+            .main-wrapper { margin-left: 0; min-width: 0; }
+            .top-navbar { padding: .75rem 1rem; }
+        }
+        @media (max-width: 575.98px) {
+            .modal-dialog { margin: .5rem; }
+            .main-wrapper h1 { font-size: 1.4rem; }
+        }
     </style>
     {% block extra_css %}{% endblock %}
 </head>

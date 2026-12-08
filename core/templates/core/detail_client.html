@@ -8,45 +8,21 @@
   .groupe-personne { border-left: 3px solid var(--bs-primary); }
   .groupe-proche  { border-left-color: var(--bs-info); }
 
-  /* ===== Modal mensurations : scroll fluide ===== */
-  #mensurationModal .modal-dialog { max-height: 95vh; }
-  #mensurationModal .modal-content {
-    max-height: 95vh;
-    display: flex;
-    flex-direction: column;
-  }
-  #mensurationModal .modal-header,
-  #mensurationModal .modal-footer {
-    position: sticky;
-    z-index: 5;
-    background: #fff;
-    flex-shrink: 0;
-  }
-  #mensurationModal .modal-header { top: 0; }
-  #mensurationModal .modal-footer { bottom: 0; box-shadow: 0 -2px 8px rgba(0,0,0,.06); }
-
-  #mensurationModal .modal-body {
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    scroll-behavior: smooth;
-    flex: 1 1 auto;
-    padding-bottom: 1rem;
-  }
-  /* Barre de défilement discrète */
-  #mensurationModal .modal-body::-webkit-scrollbar { width: 8px; }
-  #mensurationModal .modal-body::-webkit-scrollbar-thumb {
-    background: rgba(0,0,0,.18);
-    border-radius: 4px;
-  }
-  #mensurationModal .modal-body::-webkit-scrollbar-thumb:hover { background: rgba(0,0,0,.3); }
-
-  /* Bloc bénéficiaire toujours visible en haut du scroll */
-  #blocBeneficiaire {
-    position: sticky;
-    top: 0;
-    z-index: 3;
-    background: #fff;
-    padding-top: .25rem;
+  /* Seul le corps du formulaire défile : en-tête et actions restent visibles. */
+  #mensurationModal .modal-dialog { height: calc(100% - 2rem); max-height: 95vh; max-height: 95dvh; }
+  #mensurationModal .modal-content { max-height: 100%; display: flex; flex-direction: column; overflow: hidden; }
+  #mensurationModal .modal-header { flex: 0 0 auto; z-index: 2; }
+  #formMensuration { display: flex; flex-direction: column; min-height: 0; flex: 1 1 auto; }
+  #mensurationModal .modal-body { min-height: 0; overflow-y: auto; overscroll-behavior: contain; flex: 1 1 auto; }
+  #mensurationModal .modal-footer { flex: 0 0 auto; background: white; box-shadow: 0 -2px 8px rgba(0,0,0,.06); }
+  @media (max-width: 576px) {
+    #mensurationModal .modal-dialog { height: calc(100% - 1rem); margin: .5rem; }
+    #mensurationModal .modal-body { padding: 1rem !important; }
+    #mensurationModal .modal-footer { gap: .5rem; padding: .75rem; }
+    #mensurationModal .modal-footer .btn { padding-left: .8rem !important; padding-right: .8rem !important; }
+    #mensurationModal .dynamic-row > .col-6 { width: 100%; }
+    #mensurationModal .dynamic-row > .col-4 { width: calc(100% - 50px); }
+    #mensurationModal .dynamic-row > .col-2 { width: 50px; }
   }
 
   /* Sections repliables */
@@ -377,6 +353,14 @@
                   </div>
                 </div>
 
+                <div class="mb-2">
+                  <label for="uniteMensuration" class="form-label small fw-medium">Unité pour toute la fiche</label>
+                  <select name="unite" id="uniteMensuration" class="form-select">
+                    <option value="cm">Centimètres (cm)</option>
+                    <option value="inch">Pouces (inch)</option>
+                  </select>
+                  <div class="form-text">Le changement d’unité ne convertit pas les valeurs saisies.</div>
+                </div>
                 <div class="row g-3 mt-1">
                   <div class="col-md-7">
                     <label class="form-label small fw-medium">Libellé de la fiche</label>
@@ -608,14 +592,6 @@ document.addEventListener('DOMContentLoaded', function () {
   const inputLibelle     = document.getElementById('inputLibelle');
   const NOM_CLIENT       = "{{ client.nom }}{% if client.prenom %} {{ client.prenom }}{% endif %}";
 
-  // --- Hauteur du body adaptée à l'écran ---
-  function ajusterHauteur() {
-    const h = Math.max(260, window.innerHeight * 0.95 - 190);
-    modalBody.style.maxHeight = h + 'px';
-  }
-  window.addEventListener('resize', ajusterHauteur);
-  ajusterHauteur();
-
   // --- Bouton remonter ---
   modalBody.addEventListener('scroll', function () {
     btnScrollTop.style.display = modalBody.scrollTop > 250 ? 'block' : 'none';
@@ -717,6 +693,7 @@ document.addEventListener('DOMContentLoaded', function () {
       if (m.genre === 'femme') btnFemme.checked = true; else btnHomme.checked = true;
       toggleSections();
       inputLibelle.value = m.libelle || '';
+      document.getElementById('uniteMensuration').value = m.unite || 'cm';
       majSousTitre();
       viderLignes();
       const sec = modal.querySelector('#secBase .dynamic-section');
@@ -761,7 +738,7 @@ document.addEventListener('DOMContentLoaded', function () {
       </div>
       <div class="col-4">
         <input type="text" name="champ_valeur[]" class="form-control form-control-sm"
-               placeholder="Valeur (cm) — ex : 38 ou 38/40">
+               placeholder="Valeur — ex : 38 ou 38/40">
       </div>
       <div class="col-2 d-flex">
         <button type="button" class="btn btn-sm btn-outline-danger btn-remove-row">

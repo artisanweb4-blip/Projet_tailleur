@@ -33,7 +33,7 @@
                             {% for nom, valeur in mensuration.donnees.items %}
                             <tr>
                                 <td class="fw-medium text-dark">{{ nom }}</td>
-                                <td>{{ valeur }} cm</td>
+                                <td>{{ valeur }} {{ mensuration.unite }}</td>
                             </tr>
                             {% endfor %}
                         </tbody>

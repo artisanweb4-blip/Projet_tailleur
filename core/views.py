@@ -824,6 +824,7 @@ def detail_client(request, pk):
         'lien_code': m.lien_parente,
         'est_proche': not m.est_pour_client,
         'genre': m.genre_mesure,
+        'unite': m.unite,
         'libelle': m.libelle,
         'donnees': m.donnees or {},
         'url_edit': reverse('core:modifier_mensuration', args=[m.id]),
@@ -894,6 +895,10 @@ def ajouter_mensuration(request, client_pk):
 
     if request.method == 'POST':
         donnees = _extraire_champs_dynamiques(request)
+        unite = request.POST.get('unite', 'cm')
+        if unite not in ('cm', 'inch'):
+            messages.error(request, "Unité de mesure invalide.")
+            return redirect('core:detail_client', pk=client.pk)
         genre = request.POST.get('genre', 'homme')
         pour = request.POST.get('pour', 'client')
 
@@ -920,6 +925,7 @@ def ajouter_mensuration(request, client_pk):
             beneficiaire=beneficiaire,
             lien_parente=lien,
             genre_mesure=genre,
+            unite=unite,
             libelle=libelle,
             donnees=donnees,
         )
@@ -937,6 +943,11 @@ def modifier_mensuration(request, pk):
 
     if request.method == 'POST':
         donnees = _extraire_champs_dynamiques(request)
+        unite = request.POST.get('unite', mensuration.unite)
+        if unite not in ('cm', 'inch'):
+            messages.error(request, "Unité de mesure invalide.")
+            return redirect('core:detail_client', pk=mensuration.client.pk)
+        mensuration.unite = unite
         pour = request.POST.get('pour', 'client')
 
         if pour == 'proche':
@@ -1045,6 +1056,7 @@ def api_mensurations_client(request, client_pk):
         'lien_code': m.lien_parente,
         'est_proche': not m.est_pour_client,
         'genre': m.genre_mesure,
+        'unite': m.unite,
         'nb_mesures': m.nb_mesures,
         'date_prise': m.date_prise.strftime('%d/%m/%Y') if m.date_prise else '',
         'beneficiaire': m.beneficiaire,

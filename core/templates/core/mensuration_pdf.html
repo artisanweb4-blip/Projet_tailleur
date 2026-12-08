@@ -106,7 +106,7 @@
                     {% for nom, valeur in col_gauche %}
                     <tr class="{% cycle '' 'zebre' %}">
                         <td>{{ nom }}</td>
-                        <td class="valeur">{{ valeur }} cm</td>
+                        <td class="valeur">{{ valeur }} {{ mensuration.unite }}</td>
                     </tr>
                     {% endfor %}
                 </table>
@@ -121,7 +121,7 @@
                     {% for nom, valeur in col_droite %}
                     <tr class="{% cycle '' 'zebre' %}">
                         <td>{{ nom }}</td>
-                        <td class="valeur">{{ valeur }} cm</td>
+                        <td class="valeur">{{ valeur }} {{ mensuration.unite }}</td>
                     </tr>
                     {% endfor %}
                 </table>

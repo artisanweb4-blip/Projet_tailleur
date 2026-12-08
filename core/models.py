@@ -553,9 +553,10 @@ class Mensuration(TenantAwareModel):
         max_length=100, default="Mesures Standard",
         help_text="Ex: Boubou, Costume, Robe de mariée"
     )
+    unite = models.CharField(max_length=5, choices=[('cm', 'Centimètres (cm)'), ('inch', 'Pouces (inch)')], default='cm')
     donnees = models.JSONField(
         default=dict,
-        help_text="Paires clé/valeur des mesures en cm"
+        help_text="Paires clé/valeur des mesures dans l’unité choisie"
     )
     date_prise = models.DateField(auto_now_add=True)
 

@@ -153,7 +153,7 @@
         <div class="desc">{{ ligne.description|linebreaksbr }}</div>
         {% endif %}
 
-        <div class="sous-titre">Mensurations (cm)</div>
+        <div class="sous-titre">Mensurations ({% if ligne.mensuration %}{{ ligne.mensuration.unite }}{% else %}cm{% endif %})</div>
         {% if ligne.mensuration and ligne.mensuration.donnees %}
             <table class="mesures">
                 {% for cle, valeur in ligne.mensuration.donnees.items %}

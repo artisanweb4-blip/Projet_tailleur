@@ -645,7 +645,7 @@
           o.value = m.id;
           let txt = m.nom_personne;
           if (m.est_proche) txt += ' (' + m.lien + ')';
-          txt += ' · ' + m.libelle;
+          txt += ' · ' + m.libelle + ' (' + (m.unite || 'cm') + ')';
           if (m.date_prise) txt += ' — ' + m.date_prise;
           o.textContent = txt;
           selectEl.appendChild(o);
